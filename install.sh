@@ -8,7 +8,7 @@ gcc main.c -o krono
 mkdir -p "$HOME/.local/bin"
 
 # 3. Move the binary into place
-mv batmon "$HOME/.local/bin/"
+mv krono "$HOME/.local/bin/"
 
 # 4. Check if ~/.local/bin is already in the PATH
 if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
@@ -24,5 +24,5 @@ if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
         echo "Added to $SHELL_RC. Please run 'source $SHELL_RC' or restart your terminal."
     fi
 else
-    echo "batmon successfully installed to ~/.local/bin!"
+    echo "Krono successfully installed to ~/.local/bin!"
 fi
