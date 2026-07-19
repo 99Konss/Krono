@@ -4,9 +4,20 @@
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
+#include <signal.h>
+#include <stdlib.h>
+
+void handle_sigint(int sig) {
+    printf("\e[?25h\n");
+    fflush(stdout);
+    exit(0);
+}
 
 void run_stopwatch() {
     int elapsed_time = 0;
+
+    printf("\e[?25l");
+    fflush(stdout);
 
     while (1) {
         int minutes = elapsed_time / 60;
@@ -30,6 +41,9 @@ void run_countdown(char *time_string) {
 
     int total_seconds = (minutes * 60) + seconds;
 
+    printf("\e[?25l");
+    fflush(stdout);
+
     while (total_seconds > 0) {
         int min = total_seconds / 60;
         int sec = total_seconds % 60;
@@ -44,6 +58,8 @@ void run_countdown(char *time_string) {
 }
 
 int main(int argc, char *argv[]) {
+    signal(SIGINT, handle_sigint);
+
     if (argc < 2) {
         printf("Usage:\n");
         printf("    %s start        -Start stopwatch\n",argv[0]);
@@ -62,6 +78,8 @@ int main(int argc, char *argv[]) {
         printf("Try %s -h for help.\n", argv[0]);
         return 1;
     }
+
+    return 0;
 }
 
 //Imagine telemetry code here xD
