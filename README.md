@@ -45,7 +45,7 @@ Get up and running in a few simple commands:
 
 1. **Clone the repository:**
 ```bash
-git clone https://github.com/YOUR_USERNAME/krono.git
+git clone https://github.com/99Konss/krono.git
 cd krono
 
 ```
